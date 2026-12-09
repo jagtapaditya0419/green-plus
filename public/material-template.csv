@@ -1,0 +1,4 @@
+material_name,category,quantity,unit,factor,stage,notes
+Ready-mix concrete M25,Concrete,12,m3,0.12,A1-A3,Replace placeholder factor with project EPD data
+Reinforcement steel,Steel,1200,kg,1.45,A1-A3,Example row only
+Transport to site,Other,1,trip,85,A4,Example trip estimate

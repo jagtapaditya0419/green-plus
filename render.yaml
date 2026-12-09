@@ -1,0 +1,30 @@
+databases:
+  - name: green-plus-db
+    databaseName: green_plus
+    plan: free
+
+services:
+  - type: web
+    name: green-plus
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PGSSL
+        value: "true"
+      - key: MAX_UPLOAD_MB
+        value: "8"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: green-plus-db
+          property: connectionString
+    # Note: Persistent disks on Render require a paid plan (e.g., starter).
+    # If you upgrade to 'starter', uncomment below to persist uploaded files across deploys:
+    # disk:
+    #   name: green-plus-uploads
+    #   mountPath: /opt/render/project/src/uploads
+    #   sizeGB: 1
